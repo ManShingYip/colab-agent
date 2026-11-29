@@ -11,8 +11,11 @@
 **Turn a Google Colab GPU into a token-protected, OpenAI-compatible endpoint — and keep it working when the URL changes tomorrow.**
 
 ```
-pipx install colab-agent
+pipx install git+https://github.com/ManShingYip/colab-agent
 ```
+
+> Not on PyPI yet — installing from git is the same code. Swap in `pipx install colab-agent`
+> once the first release lands.
 
 No Docker. No database. No hard-coded home directory, account count, port, or model name.
 
@@ -97,7 +100,7 @@ colab-agent add colab --url https://something.trycloudflare.com --token 3f9… -
 ### 2. On your machine (1 minute)
 
 ```bash
-pipx install colab-agent          # or: pip install colab-agent
+pipx install git+https://github.com/ManShingYip/colab-agent
 ```
 
 Paste the command Colab printed. That is the whole setup.

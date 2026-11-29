@@ -13,8 +13,11 @@
 **把 Google Colab 的一張 GPU，變成一個有 token 保護、OpenAI 相容的端點 —— 而且明天網址變了也不用改設定。**
 
 ```
-pipx install colab-agent
+pipx install git+https://github.com/ManShingYip/colab-agent
 ```
+
+> 未上 PyPI —— 由 git 裝係同一份 code。出咗 first release 之後就可以用
+> `pipx install colab-agent`。
 
 不用 Docker、不用資料庫，也沒有寫死的家目錄、帳號數目、port 或 model 名。
 
@@ -66,7 +69,7 @@ colab-agent add colab --url https://something.trycloudflare.com --token 3f9… -
 ### 二、你電腦這邊
 
 ```bash
-pipx install colab-agent        # 或 pip install colab-agent
+pipx install git+https://github.com/ManShingYip/colab-agent
 ```
 
 把上面那行貼去終端，搞定。
