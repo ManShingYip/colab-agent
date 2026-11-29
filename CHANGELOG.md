@@ -28,7 +28,7 @@ nothing about it is specific to one machine.
 - `presets.json` as data with a `checked_at` date; the CLI warns when it goes stale.
 - `tools/build_notebook.py` generates the Colab notebook from `proxy.py` and
   `presets.json`; CI fails if the committed notebook is out of date.
-- 73 offline tests, ruff lint/format, CI on Linux/macOS/Windows × Python 3.9–3.12.
+- 73 offline tests, ruff lint/format, CI on Linux/macOS/Windows × Python 3.10–3.13.
 
 ### Design notes
 

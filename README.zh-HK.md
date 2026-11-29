@@ -5,7 +5,7 @@
 <p>
   <a href="https://colab.research.google.com/github/ManShingYip/colab-agent/blob/main/notebook/colab_ollama_server.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
   <a href="https://github.com/ManShingYip/colab-agent/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ManShingYip/colab-agent/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%20%7C%203.12-blue">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%20%7C%203.13-blue">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="不用 Docker" src="https://img.shields.io/badge/docker-none-brightgreen">
 </p>

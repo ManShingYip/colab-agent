@@ -8,7 +8,7 @@ formats testable and makes adding a new client a ten-line change.
 from __future__ import annotations
 
 import json
-from typing import Callable
+from collections.abc import Callable
 
 from .store import Endpoint
 

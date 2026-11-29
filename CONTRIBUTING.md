@@ -38,7 +38,7 @@ ruff format --check .
 python tools/build_notebook.py --check
 ```
 
-All four must pass; CI runs them on Linux, macOS, and Windows across Python 3.9–3.12.
+All four must pass; CI runs them on Linux, macOS, and Windows across Python 3.10-3.13.
 
 ## Editing the notebook
 
@@ -66,7 +66,9 @@ A test rebuilds the notebook and compares it byte-for-byte, so a stale `.ipynb` 
 
 ## Style
 
-* Python 3.9 compatible — `from __future__ import annotations` at the top of every module.
+* Python 3.10+ (3.9 reached end-of-life in October 2025). Keep
+  `from __future__ import annotations` at the top of every module so annotations stay lazily
+  evaluated rather than becoming runtime work.
 * `ruff` decides formatting; do not argue with it in review.
 * User-facing CLI text is English (so it can be pasted into issues); documentation is
   English with a Traditional Chinese translation in `README.zh-HK.md`.
