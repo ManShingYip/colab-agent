@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="Editor connects over a public tunnel to a local proxy, which forwards to Ollama on the Colab VM.">
+  <style>
+    .box { fill: #ffffff; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+    .vm  { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 12; }
+    .label { font: 14px -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1f2328; }
+    .small { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: #57606a; }
+    .mono  { font: 12px ui-monospace, "Cascadia Code", Consolas, monospace; fill: #1f2328; }
+    .edge  { stroke: #30363d; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .note  { font: 11px -apple-system, "Segoe UI", Roboto, sans-serif; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#30363d"/>
+    </marker>
+  </defs>
+
+  <rect class="vm" x="24" y="196" width="712" height="200"/>
+  <text class="small" x="40" y="220">Colab VM — GPU</text>
+
+  <rect class="box" x="40" y="60" width="180" height="70"/>
+  <text class="label" x="130" y="88" text-anchor="middle">your editor</text>
+  <text class="small" x="130" y="108" text-anchor="middle">Cline · Roo · opencode</text>
+  <text class="small" x="130" y="122" text-anchor="middle">Continue · LiteLLM · curl</text>
+
+  <rect class="box" x="290" y="60" width="230" height="70"/>
+  <text class="label" x="405" y="88" text-anchor="middle">public URL</text>
+  <text class="mono"  x="405" y="108" text-anchor="middle">https://xxx.trycloudflare.com</text>
+  <text class="note"  x="405" y="122" text-anchor="middle">changes every restart</text>
+
+  <path class="edge" d="M 220 95 L 282 95"/>
+  <text class="note" x="250" y="86" text-anchor="middle">HTTPS</text>
+  <text class="note" x="250" y="112" text-anchor="middle">Bearer</text>
+
+  <rect class="box" x="290" y="250" width="230" height="72"/>
+  <text class="label" x="405" y="276" text-anchor="middle">agent_proxy.py</text>
+  <text class="mono"  x="405" y="294" text-anchor="middle">127.0.0.1:8000</text>
+  <text class="small" x="405" y="311" text-anchor="middle">auth · JSON log · passthrough</text>
+
+  <path class="edge" d="M 405 130 L 405 242"/>
+  <text class="note" x="412" y="190">cloudflared / tailscale / ssh -L</text>
+
+  <rect class="box" x="290" y="352" width="230" height="62"/>
+  <text class="label" x="405" y="376" text-anchor="middle">Ollama / llama.cpp</text>
+  <text class="mono"  x="405" y="396" text-anchor="middle">127.0.0.1:11434</text>
+
+  <path class="edge" d="M 405 322 L 405 344"/>
+  <text class="note" x="412" y="338">no auth upstream, loopback only</text>
+
+  <rect class="box" x="556" y="250" width="164" height="72"/>
+  <text class="label" x="638" y="276" text-anchor="middle">no token</text>
+  <text class="label" x="638" y="294" text-anchor="middle">→ 401</text>
+  <text class="note"  x="638" y="311" text-anchor="middle">and a log line</text>
+
+  <path class="edge" d="M 520 286 L 548 286"/>
+</svg>

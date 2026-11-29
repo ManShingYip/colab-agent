@@ -1,0 +1,7 @@
+# Keep the repo byte-identical across platforms; the notebook is compared verbatim in CI.
+* text=auto eol=lf
+
+*.ipynb text
+*.svg  text
+*.png  binary
+*.jpg  binary

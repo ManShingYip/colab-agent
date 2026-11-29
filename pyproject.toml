@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "colab-agent"
+version = "0.1.0"
+description = "Turn a Google Colab GPU into a token-protected, OpenAI-compatible endpoint whose URL can change every day without breaking your editor."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "colab-agent contributors" }]
+keywords = [
+  "colab",
+  "ollama",
+  "llm",
+  "openai-compatible",
+  "cloudflare-tunnel",
+  "gpu",
+  "gateway",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# Only needed on the machine with the GPU (the Colab VM).
+proxy = ["fastapi>=0.110", "uvicorn>=0.27", "httpx>=0.27"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+colab-agent = "colab_agent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ManShingYip/colab-agent"
+Issues = "https://github.com/ManShingYip/colab-agent/issues"
+Changelog = "https://github.com/ManShingYip/colab-agent/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/colab_agent"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src",
+  "tests",
+  "tools",
+  "notebook",
+  "docs",
+  "README.md",
+  "README.zh-HK.md",
+  "LICENSE",
+  "CHANGELOG.md",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "tests"]
+# Notebooks are generated; Markdown code samples are written for humans.
+exclude = ["notebook", ".venv", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
