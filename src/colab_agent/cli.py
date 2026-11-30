@@ -365,12 +365,19 @@ def cmd_presets(args: argparse.Namespace) -> int:
             f"{item.get('vram_gb', '')}GB",
             str(item.get("model", "")),
             f"{item.get('size_gb', '')}GB",
+            str(item.get("pull", "—")),
+            f"{item.get('pull_size_gb', '')}GB" if item.get("pull_size_gb") else "",
             str(item.get("context", "")),
             str(item.get("note", "")),
         ]
         for item in gpus
     ]
-    print(_table(rows, ["GPU", "VRAM", "MODEL", "SIZE", "CTX", "NOTE"]))
+    print(
+        _table(
+            rows,
+            ["GPU", "VRAM", "MODEL", "SIZE", "PULLABLE (single file)", "PULL SIZE", "CTX", "NOTE"],
+        )
+    )
 
     checked = data.get("checked_at")
     if isinstance(checked, str):
@@ -385,6 +392,12 @@ def cmd_presets(args: argparse.Namespace) -> int:
                 f"warning: older than {limit} days. Model tags change; "
                 "verify with `colab-agent models` before trusting this table."
             )
+    caveats = data.get("caveats") or []
+    if caveats:
+        print("\nverified caveats:")
+        for caveat in caveats:
+            print(f"- {caveat}")
+
     print("These entries are data in presets.json, not compiled-in defaults.")
     return EXIT_OK
 

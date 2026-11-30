@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: SemVer.
 
+## [Unreleased]
+
+### Added
+
+- `presets` now prints a `PULLABLE (single file)` column: one `hf.co/...` tag per GPU,
+  verified on 2026-12-01 to name a single GGUF file, so `ollama pull` can fetch it.
+  `caveats` in `presets.json` records the traps that make a tag look pullable when it
+  is not: sharded quants, a tag that never existed, and sizes that belong to another quant.
+
 ## [0.1.0] — 2026-11-29
 
 First release. Extracted from a personal `~/.colab-agent` toolkit and rebuilt so that

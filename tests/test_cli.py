@@ -147,3 +147,30 @@ def test_presets_are_data_not_code(capsys):
     output = capsys.readouterr().out
     assert "checked:" in output
     assert "presets.json" in output
+
+
+def _presets():
+    from importlib import resources
+
+    text = resources.files("colab_agent").joinpath("presets.json").read_text(encoding="utf-8")
+    return json.loads(text)
+
+
+def test_presets_offers_a_pullable_single_file_tag(capsys):
+    assert run(["presets"]) == 0
+    output = capsys.readouterr().out
+    assert "PULLABLE" in output
+    assert "hf.co/" in output
+
+
+def test_presets_pull_tags_are_single_file_and_fit_the_gpu():
+    data = _presets()
+    for item in data["gpus"]:
+        pull = item["pull"]
+        size = item["pull_size_gb"]
+        vram = item["vram_gb"]
+        # A sharded quant (...-00001-of-00004.gguf) cannot be pulled by tag.
+        assert "-00001-of-" not in pull, pull
+        assert pull.startswith("hf.co/"), pull
+        assert 0 < size <= vram, (pull, size, vram)
+    assert data["caveats"], "the traps that broke these tags must stay documented"

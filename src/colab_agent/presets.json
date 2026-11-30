@@ -1,14 +1,24 @@
 {
-  "checked_at": "2026-11-29",
-  "source": "https://ollama.com/library",
+  "checked_at": "2026-12-01",
+  "source": "https://ollama.com/library + https://huggingface.co/api/models/... (verified 2026-12-01)",
   "stale_after_days": 180,
   "note": "These are data, not code. Model tags are renamed and re-quantised constantly; edit this file freely, or ignore it entirely and let `colab-agent models` ask the host what it actually has.",
+  "pull_note": "`pull` is an hf.co/... tag whose repo was checked on 2026-12-01 to hold that quant as a single GGUF file, so `ollama pull` can fetch it. Sharded quants are left out on purpose.",
+  "caveats": [
+    "unsloth/Qwen3.8-Flash-Next-GGUF splits every quant into 3-4 shards (…-00001-of-00004.gguf). ollama pull expects one file, so there is no pullable tag for it; merge the shards or run llama.cpp. The smallest shard set, UD-IQ1_S, is about 66GB in total.",
+    "unsloth/flint-GGUF has no IQ3_M tag. The 3-bit ones are UD-IQ3_XXS (14.5GB) and UD-IQ2_XXS (11.9GB).",
+    "prism-ml/Ternary-Bonsai-2.5-27B-GGUF: the 5.99GB file is PTQ1_0; Q2_0 is 7.67GB.",
+    "gpt-oss is trained in MXFP4 already, so it does not compress: the Q2_K build is about the same size as the 63.4GB single-file MXFP4.",
+    "A 125B model at 1-2 bits usually loses to a 27B at 4 bits on coding work. Choose by active parameters and by what fits, not by total size."
+  ],
   "gpus": [
     {
       "gpu": "T4",
       "vram_gb": 16,
       "model": "devstral:24b",
       "size_gb": 14,
+      "pull": "hf.co/unsloth/Devstral-Small-2507-GGUF:Q4_K_M",
+      "pull_size_gb": 14.3,
       "context": "128K",
       "note": "Text only. A 27B q8 model will not fit."
     },
@@ -17,14 +27,18 @@
       "vram_gb": 24,
       "model": "qwen3.8:27b",
       "size_gb": 18,
+      "pull": "hf.co/unsloth/flint-GGUF:UD-IQ3_XXS",
+      "pull_size_gb": 14.5,
       "context": "256K",
-      "note": "Vision + tool calling; the usual default for coding agents."
+      "note": "Vision + tool calling; the usual default for coding agents. The pull tag is the faster text-only alternative."
     },
     {
       "gpu": "A100-40",
       "vram_gb": 40,
       "model": "qwen3.8:27b-q8_0",
       "size_gb": 30,
+      "pull": "hf.co/unsloth/Qwen3.8-27B-GGUF:Q8_0",
+      "pull_size_gb": 29.1,
       "context": "256K",
       "note": "Higher precision, slower first token."
     },
@@ -33,6 +47,8 @@
       "vram_gb": 80,
       "model": "gpt-oss:120b",
       "size_gb": 65,
+      "pull": "hf.co/ggml-org/gpt-oss-120b-GGUF:MXFP4",
+      "pull_size_gb": 63.4,
       "context": "128K",
       "note": "Fits, but leaves little room for a long context cache."
     },
@@ -41,8 +57,10 @@
       "vram_gb": 96,
       "model": "gpt-oss:120b",
       "size_gb": 65,
+      "pull": "hf.co/ggml-org/gpt-oss-120b-GGUF:MXFP4",
+      "pull_size_gb": 63.4,
       "context": "128K",
-      "note": "Room to spare; good candidate for 8-bit KV cache."
+      "note": "Room to spare; good candidate for 8-bit KV cache. See caveats before reaching for Flash-Next."
     }
   ]
 }

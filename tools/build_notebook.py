@@ -246,6 +246,10 @@ elif not MODEL_ID:
             for item in picks:
                 print(f"  MODEL_ID = {item['model']!r}   "
                       f"{item['size_gb']}GB / {item['context']}  — {item['note']}")
+                if item.get("pull"):
+                    print(f"    或直接 pull 單檔：{item['pull']}  （{item['pull_size_gb']}GB）")
+            for caveat in PRESETS.get("caveats", []):
+                print(f"  ! {caveat}")
         else:
             print("去 https://ollama.com/library 揀一個放得入 VRAM 的 tag。")
         raise RuntimeError("把上面的 MODEL_ID 填入設定格，然後 Run All。")

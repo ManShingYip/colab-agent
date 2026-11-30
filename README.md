@@ -143,7 +143,7 @@ colab-agent [--home DIR] <command>
 | `models [ID]` | Ask the host which models it actually has (`--json` for scripts) |
 | `set-model ID devstral` | Switch model without restarting Colab |
 | `sync --format …` | Render config for your client (see below) |
-| `presets` | GPU → model suggestions, read from data with a `checked_at` date |
+| `presets` | GPU → model suggestions and one verified single-file `hf.co` tag, read from data with a `checked_at` date |
 | `doctor` | Resolved paths, file permissions, token presence |
 | `ask "…" [--file x.py]` | One-shot prompt, streamed, using only the stdlib |
 
@@ -287,7 +287,9 @@ Yes. `POST /v1/chat/completions` with `"stream": true` is relayed byte-for-byte,
 **Why is there no default model?**
 Model tags are renamed and re-quantised constantly. A default compiled into the source is
 wrong within a release cycle, so `presets.json` carries a `checked_at` date and the CLI warns
-when it goes stale; `colab-agent models` asks the host instead of guessing.
+when it goes stale; `colab-agent models` asks the host instead of guessing. The same table
+lists one verified single-file `hf.co` tag per GPU, because a quant split across shards
+cannot be pulled by tag at all.
 
 **Does `sync` ever overwrite my editor's config?**
 No. It writes `secrets/colab.key` and prints the block. Merging is your call — except for

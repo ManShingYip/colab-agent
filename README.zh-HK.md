@@ -105,7 +105,7 @@ runtime 沒了、網址變了。開 notebook → **Run all** → 貼新的那一
 | `models [ID]` | 問主機實際有甚麼 model（`--json` 給腳本用） |
 | `set-model ID devstral` | 換 model，不用重啟 Colab |
 | `sync --format …` | 產生客戶端設定（見下） |
-| `presets` | GPU → model 建議，讀資料檔並附 `checked_at` 日期 |
+| `presets` | GPU → model 建議，加一個實查過的單檔 `hf.co` tag，附 `checked_at` 日期 |
 | `doctor` | 顯示解析後的路徑、權限、token 狀態 |
 | `ask "…" --file x.py` | 一次性提問，串流輸出，只用標準庫 |
 
