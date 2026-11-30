@@ -5,7 +5,7 @@
   "note": "These are data, not code. Model tags are renamed and re-quantised constantly; edit this file freely, or ignore it entirely and let `colab-agent models` ask the host what it actually has.",
   "pull_note": "`pull` is an hf.co/... tag whose repo was checked on 2026-12-01 to hold that quant as a single GGUF file, so `ollama pull` can fetch it. Sharded quants are left out on purpose.",
   "caveats": [
-    "unsloth/Qwen3.8-Flash-Next-GGUF splits every quant into 3-4 shards (…-00001-of-00004.gguf). ollama pull expects one file, so there is no pullable tag for it; merge the shards or run llama.cpp. The smallest shard set, UD-IQ1_S, is about 66GB in total.",
+    "unsloth/Qwen3.8-Flash-Next-GGUF splits every quant into 3-4 shards (…-00001-of-00004.gguf). There is no single-file tag, and ollama pull resolves one file per tag, so treat it as not pullable; merge the shards or run llama.cpp. The smallest shard set, UD-IQ1_S, is about 66GB in total.",
     "unsloth/flint-GGUF has no IQ3_M tag. The 3-bit ones are UD-IQ3_XXS (14.5GB) and UD-IQ2_XXS (11.9GB).",
     "prism-ml/Ternary-Bonsai-2.5-27B-GGUF: the 5.99GB file is PTQ1_0; Q2_0 is 7.67GB.",
     "gpt-oss is trained in MXFP4 already, so it does not compress: the Q2_K build is about the same size as the 63.4GB single-file MXFP4.",
